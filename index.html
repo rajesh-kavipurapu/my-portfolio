@@ -1,0 +1,1725 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rajeswar Prasad K | Developer Portfolio</title>
+    <meta name="description" content="Portfolio of Rajeswar Prasad K — Final Year B.Tech Information Technology Student at Panimalar Engineering College (2023–2027). Full-Stack Developer skilled in Java, Python, React.js, Firebase, and MySQL.">
+
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%23059669%22/><text x=%2250%22 y=%2266%22 font-size=%2258%22 font-family=%22sans-serif%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22>RK</text></svg>">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        :root {
+            --emerald: #059669;
+            --emerald-light: #D1FAE5;
+            --emerald-dark: #047857;
+            --emerald-bright: #10B981;
+            --teal: #0F766E;
+            --teal-light: #CCFBF1;
+            --lime: #65A30D;
+            --lime-light: #ECFCCB;
+            --bg: #F0FDF4;
+            --card: #FFFFFF;
+            --charcoal: #18181B;
+            --muted: #52525B;
+            --border: #D1FAE5;
+            --border-light: #ECFDF5;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            background-color: var(--bg);
+            color: var(--charcoal);
+            background-image: radial-gradient(rgba(5, 150, 105, 0.06) 1px, transparent 1px);
+            background-size: 24px 24px;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        ::selection { background: #A7F3D0; color: #064E3B; }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: #6EE7B7; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--emerald); }
+
+        /* --- NAVBAR --- */
+        nav {
+            position: fixed; top: 0; width: 100%; z-index: 50;
+            background: rgba(240, 253, 244, 0.92);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .nav-inner {
+            max-width: 1280px; margin: 0 auto;
+            padding: 0 2rem;
+            display: flex; justify-content: space-between; align-items: center;
+            height: 72px;
+        }
+
+        .brand {
+            font-family: 'Fraunces', serif;
+            font-size: 1.4rem; font-weight: 700;
+            color: var(--charcoal);
+            text-decoration: none;
+            display: flex; align-items: center; gap: 10px;
+        }
+
+        .brand-icon {
+            width: 40px; height: 40px; border-radius: 12px;
+            background: var(--emerald-light);
+            color: var(--emerald);
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700; font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .brand:hover .brand-icon { background: var(--emerald); color: white; }
+
+        .brand-dot { color: var(--emerald); font-style: italic; font-weight: 300; }
+
+        .nav-links { display: flex; align-items: center; gap: 24px; }
+
+        .nav-links a {
+            font-size: 0.7rem; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 0.08em;
+            color: #52525B; text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover { color: var(--emerald); }
+
+        .nav-cta {
+            padding: 10px 20px; border-radius: 9999px;
+            background: var(--emerald); color: white !important;
+            font-size: 0.7rem; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 0.08em;
+            display: flex; align-items: center; gap: 6px;
+            box-shadow: 0 4px 14px rgba(5, 150, 105, 0.3);
+            transition: all 0.3s !important;
+        }
+
+        .nav-cta:hover {
+            background: var(--emerald-dark) !important;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(5, 150, 105, 0.4) !important;
+        }
+
+        .mobile-btn { display: none; background: none; border: none; cursor: pointer; font-size: 1.3rem; color: var(--charcoal); }
+
+        .mobile-menu {
+            display: none;
+            background: white; border-bottom: 1px solid var(--border);
+            padding: 24px; flex-direction: column; gap: 16px;
+        }
+
+        .mobile-menu a {
+            font-size: 1rem; font-weight: 500; color: #3F3F46;
+            text-decoration: none; transition: color 0.2s;
+        }
+
+        .mobile-menu a:hover { color: var(--emerald); }
+
+        /* --- REVEAL ANIMATION --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: all 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* --- SECTION LAYOUT --- */
+        .section-inner { max-width: 1280px; margin: 0 auto; padding: 0 2rem; }
+
+        /* --- DATA CARD --- */
+        .data-card {
+            background: white;
+            border: 1px solid #D1FAE5;
+            border-radius: 24px;
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .data-card:hover {
+            border-color: rgba(5, 150, 105, 0.4);
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px -8px rgba(5, 150, 105, 0.12), 0 8px 16px -4px rgba(18, 18, 27, 0.04);
+        }
+
+        /* --- HERO --- */
+        #hero { padding: 140px 0 80px; }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .badge-pill {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 8px 16px; border-radius: 9999px;
+            background: var(--emerald-light);
+            border: 1px solid #A7F3D0;
+            font-size: 0.72rem; font-weight: 700;
+            color: var(--emerald-dark); margin-bottom: 24px;
+        }
+
+        .badge-dot {
+            width: 10px; height: 10px; border-radius: 50%;
+            background: var(--emerald); animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.15); }
+        }
+
+        .hero-title {
+            font-family: 'Fraunces', serif;
+            font-size: 3.6rem; font-weight: 400;
+            line-height: 1.12; color: var(--charcoal);
+            margin-bottom: 24px;
+        }
+
+        .hero-title .accent { color: var(--emerald); font-style: italic; font-weight: 300; }
+
+        .hero-desc {
+            font-size: 1.05rem; line-height: 1.75;
+            color: #52525B; max-width: 520px; margin-bottom: 32px;
+        }
+
+        .cta-row { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; margin-bottom: 36px; }
+
+        .btn-primary {
+            padding: 14px 28px; border-radius: 9999px;
+            background: var(--emerald); color: white;
+            font-weight: 600; font-size: 0.95rem;
+            text-decoration: none;
+            display: inline-flex; align-items: center; gap: 8px;
+            box-shadow: 0 4px 14px rgba(5, 150, 105, 0.35);
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: var(--emerald-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(5, 150, 105, 0.4);
+        }
+
+        .btn-secondary {
+            padding: 14px 28px; border-radius: 9999px;
+            background: white; color: var(--charcoal);
+            border: 1px solid #D1FAE5;
+            font-weight: 600; font-size: 0.95rem;
+            text-decoration: none;
+            display: inline-flex; align-items: center; gap: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--emerald);
+            background: #F0FDF4;
+            transform: translateY(-2px);
+        }
+
+        .focus-tags { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding-top: 24px; border-top: 1px solid #E4E4E7; }
+
+        .focus-label { font-size: 0.75rem; font-weight: 700; color: #3F3F46; margin-right: 4px; }
+
+        .tag {
+            padding: 4px 12px; border-radius: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem; font-weight: 600;
+        }
+
+        .tag-emerald { background: #ECFDF5; color: var(--emerald-dark); }
+        .tag-teal { background: #F0FDFA; color: var(--teal); }
+        .tag-lime { background: #F7FEE7; color: var(--lime); }
+        .tag-amber { background: #FFFBEB; border: 1px solid #FDE68A; color: #92400E; }
+
+        /* Profile Card */
+        .profile-card {
+            background: white;
+            border-radius: 36px;
+            border: 1px solid #D1FAE5;
+            padding: 24px 24px 28px;
+            box-shadow: 0 24px 60px -12px rgba(5, 150, 105, 0.1), 0 8px 24px -4px rgba(0,0,0,0.05);
+            position: relative;
+        }
+
+        .profile-img-wrap {
+            width: 100%; height: 280px;
+            border-radius: 24px; overflow: hidden;
+            border: 1px solid #D1FAE5;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #064E3B, #059669);
+            display: flex; align-items: center; justify-content: center;
+            position: relative;
+        }
+
+        .profile-img-wrap img {
+            width: 100%; height: 100%;
+            object-fit: cover; object-position: center top;
+        }
+
+        .profile-initials {
+            font-family: 'Fraunces', serif;
+            font-size: 3rem; font-weight: 700;
+            color: white; letter-spacing: 0.05em;
+        }
+
+        .profile-name {
+            font-family: 'Fraunces', serif;
+            font-size: 1.5rem; font-weight: 700;
+            color: #18181B;
+        }
+
+        .profile-role {
+            font-size: 0.72rem; font-weight: 700;
+            color: var(--emerald); margin: 4px 0 12px;
+        }
+
+        .profile-meta {
+            display: flex; align-items: center; gap: 8px;
+            font-size: 0.72rem; font-weight: 600;
+            color: #3F3F46;
+            padding-bottom: 12px; border-bottom: 1px solid #F4F4F5;
+            margin-bottom: 12px; flex-wrap: wrap;
+        }
+
+        .profile-meta i { color: var(--emerald); }
+        .profile-meta .sep { color: #D4D4D8; }
+
+        .profile-grid {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 12px; margin-bottom: 12px;
+        }
+
+        .profile-item .pi-label {
+            display: flex; align-items: center; gap: 4px;
+            font-size: 0.6rem; font-weight: 700;
+            color: #A1A1AA; text-transform: uppercase;
+            letter-spacing: 0.08em; margin-bottom: 2px;
+        }
+
+        .profile-item .pi-label i { color: var(--emerald); }
+
+        .profile-item .pi-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem; font-weight: 700;
+            color: #18181B;
+        }
+
+        .cert-badge {
+            background: #FFFBEB; border: 1px solid #FDE68A;
+            border-radius: 12px; padding: 10px 12px;
+            display: flex; align-items: center; gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .cert-badge-icon {
+            width: 28px; height: 28px; border-radius: 8px;
+            background: #FEF3C7; color: #92400E;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.9rem; flex-shrink: 0;
+        }
+
+        .cert-badge-label { font-size: 0.6rem; font-weight: 700; color: #A1A1AA; text-transform: uppercase; letter-spacing: 0.08em; }
+        .cert-badge-title { font-family: 'Fraunces', serif; font-size: 0.78rem; font-weight: 700; color: #18181B; }
+        .cert-badge-pill { padding: 2px 8px; border-radius: 4px; background: #FEF3C7; color: #92400E; font-size: 0.65rem; font-family: 'JetBrains Mono', monospace; font-weight: 700; flex-shrink: 0; }
+
+        .exploring-row { padding-top: 10px; border-top: 1px solid #F4F4F5; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+        .exploring-label { font-size: 0.6rem; font-weight: 700; color: #A1A1AA; text-transform: uppercase; letter-spacing: 0.08em; }
+
+        /* --- SNAPSHOT --- */
+        #snapshot { padding: 64px 0; background: rgba(240, 253, 244, 0.7); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); position: relative; overflow: hidden; }
+
+        #snapshot::before {
+            content: ''; position: absolute; inset: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(5, 150, 105, 0.05) 0%, transparent 60%),
+                        radial-gradient(circle at 80% 50%, rgba(16, 185, 129, 0.04) 0%, transparent 60%);
+        }
+
+        .snapshot-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 40px; gap: 20px; flex-wrap: wrap; }
+
+        .section-eyebrow {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem; font-weight: 700;
+            color: var(--emerald); text-transform: uppercase;
+            letter-spacing: 0.12em; display: flex; align-items: center; gap: 6px;
+            margin-bottom: 4px;
+        }
+
+        .section-title {
+            font-family: 'Fraunces', serif;
+            font-size: 2.2rem; font-weight: 400;
+            color: var(--charcoal); line-height: 1.2;
+        }
+
+        .snap-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+        .snap-card {
+            background: white;
+            border: 1px solid #D1FAE5;
+            border-radius: 20px;
+            padding: 24px;
+            position: relative; overflow: hidden;
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .snap-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -8px rgba(5, 150, 105, 0.15);
+        }
+
+        .snap-card .top-bar {
+            position: absolute; top: 0; left: 0; right: 0;
+            height: 4px; border-radius: 20px 20px 0 0;
+        }
+
+        .snap-card .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+
+        .snap-card .card-icon {
+            width: 44px; height: 44px; border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem;
+            transition: transform 0.3s;
+        }
+
+        .snap-card:hover .card-icon { transform: scale(1.1); }
+
+        .snap-card .card-pill {
+            font-size: 0.6rem; font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+            padding: 3px 10px; border-radius: 9999px;
+        }
+
+        .snap-card .big-num {
+            font-family: 'Fraunces', serif;
+            font-size: 2.6rem; font-weight: 700;
+            line-height: 1; margin-bottom: 4px;
+        }
+
+        .snap-card h4 { font-family: 'Fraunces', serif; font-size: 0.9rem; font-weight: 700; color: var(--charcoal); margin-bottom: 8px; }
+
+        .snap-card p { font-size: 0.72rem; color: #71717A; line-height: 1.55; }
+
+        /* --- PROJECTS --- */
+        #projects { padding: 80px 0; }
+
+        .section-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 48px; flex-wrap: wrap; gap: 16px; }
+
+        .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 40px; }
+
+        .filter-btn {
+            padding: 8px 16px; border-radius: 12px;
+            font-size: 0.72rem; font-weight: 600;
+            border: none; cursor: pointer; transition: all 0.25s;
+            font-family: 'Manrope', sans-serif;
+        }
+
+        .filter-btn.active { background: var(--charcoal); color: white; }
+        .filter-btn:not(.active) { background: white; border: 1px solid #D1FAE5; color: #52525B; }
+        .filter-btn:not(.active):hover { background: #ECFDF5; color: var(--emerald); border-color: #A7F3D0; }
+
+        .projects-list { display: flex; flex-direction: column; gap: 40px; }
+
+        .project-card { display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; }
+
+        .proj-left { padding: 36px; border-right: 1px solid #F4F4F5; }
+        .proj-right { padding: 36px; background: #FAFAF9; }
+
+        .proj-badges { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+
+        .proj-num {
+            padding: 4px 12px; border-radius: 9999px;
+            background: var(--emerald-light); color: var(--emerald-dark);
+            font-size: 0.7rem; font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .proj-category {
+            padding: 4px 12px; border-radius: 9999px;
+            background: #F0FDFA; color: var(--teal);
+            font-size: 0.7rem; font-weight: 700;
+        }
+
+        .proj-icon-row { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 16px; }
+
+        .proj-icon {
+            width: 56px; height: 56px; border-radius: 18px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.6rem; flex-shrink: 0;
+        }
+
+        .proj-title { font-family: 'Fraunces', serif; font-size: 1.6rem; font-weight: 400; color: var(--charcoal); line-height: 1.25; }
+
+        .proj-desc { font-size: 0.82rem; color: #52525B; line-height: 1.65; margin-bottom: 24px; }
+
+        .proj-details { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
+
+        .proj-detail-box { display: flex; gap: 12px; padding: 16px; border-radius: 16px; background: #FAFAF9; border: 1px solid #F4F4F5; }
+
+        .detail-icon { width: 32px; height: 32px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; flex-shrink: 0; }
+
+        .detail-label { font-size: 0.6rem; font-family: 'JetBrains Mono', monospace; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4px; }
+
+        .detail-text { font-size: 0.75rem; color: #52525B; line-height: 1.55; }
+
+        .tech-stack-section { margin-bottom: 20px; }
+
+        .tech-label { font-size: 0.6rem; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: var(--emerald); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 10px; }
+
+        .tech-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+
+        .tech-tag {
+            padding: 6px 12px; border-radius: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem; font-weight: 600;
+        }
+
+        .proj-links { display: flex; gap: 20px; padding-top: 16px; border-top: 1px solid #F4F4F5; }
+
+        .proj-link {
+            display: flex; align-items: center; gap: 6px;
+            font-size: 0.75rem; font-weight: 600;
+            color: #52525B; text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .proj-link:hover { color: var(--emerald); }
+
+        /* Interactive Demo */
+        .demo-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .demo-title { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; font-weight: 600; color: #3F3F46; }
+        .demo-badge { font-size: 0.65rem; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: var(--emerald); }
+
+        .demo-box { background: white; border-radius: 16px; border: 1px solid #D1FAE5; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.03); margin-bottom: 16px; }
+
+        .demo-desc { font-size: 0.72rem; color: #71717A; margin-bottom: 16px; }
+
+        .demo-input-row { display: flex; gap: 8px; margin-bottom: 12px; }
+
+        .demo-input {
+            flex: 1; padding: 10px 14px; border-radius: 10px;
+            border: 1px solid #D1FAE5; font-family: 'Manrope', sans-serif;
+            font-size: 0.8rem; outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .demo-input:focus { border-color: var(--emerald); box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.1); }
+
+        .demo-btn {
+            padding: 10px 16px; border-radius: 10px;
+            background: var(--emerald); color: white;
+            border: none; cursor: pointer;
+            font-size: 0.75rem; font-weight: 600;
+            font-family: 'Manrope', sans-serif;
+            transition: all 0.2s;
+        }
+
+        .demo-btn:hover { background: var(--emerald-dark); }
+
+        .demo-result {
+            background: #F0FDF4; border: 1px solid #A7F3D0;
+            border-radius: 10px; padding: 12px 14px;
+            font-size: 0.75rem; color: var(--emerald-dark);
+            display: none;
+        }
+
+        .demo-result.show { display: block; animation: fadeInUp 0.3s ease; }
+
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+        .demo-chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+
+        .demo-chip {
+            padding: 8px 14px; border-radius: 10px;
+            font-size: 0.72rem; font-weight: 600;
+            border: 2px solid transparent;
+            cursor: pointer; transition: all 0.2s;
+            background: white; border-color: #D1FAE5; color: #52525B;
+        }
+
+        .demo-chip.active { background: var(--emerald); color: white; border-color: var(--emerald); }
+        .demo-chip:hover:not(.active) { border-color: var(--emerald); color: var(--emerald); }
+
+        .route-map {
+            background: #ECFDF5; border-radius: 12px;
+            padding: 16px; display: none;
+        }
+
+        .route-map.show { display: block; animation: fadeInUp 0.3s ease; }
+
+        .route-step { display: flex; align-items: center; gap: 8px; font-size: 0.72rem; color: #065F46; margin-bottom: 6px; }
+        .route-step:last-child { margin-bottom: 0; }
+        .route-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); flex-shrink: 0; }
+        .route-line { width: 2px; height: 20px; background: #A7F3D0; margin-left: 3px; }
+
+        /* --- SKILLS --- */
+        #skills { padding: 80px 0; background: rgba(240, 253, 244, 0.5); }
+
+        .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+
+        .skill-card { padding: 28px; }
+
+        .skill-card-header { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+
+        .skill-card-icon { width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; }
+
+        .skill-card-title { font-family: 'Fraunces', serif; font-size: 1.1rem; font-weight: 700; color: var(--charcoal); }
+        .skill-card-sub { font-size: 0.7rem; color: #71717A; margin-top: 2px; }
+
+        .skill-item { margin-bottom: 14px; }
+
+        .skill-item-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+
+        .skill-name { font-size: 0.78rem; font-weight: 600; color: #3F3F46; display: flex; align-items: center; gap: 6px; }
+
+        .skill-pct { font-size: 0.7rem; font-weight: 700; font-family: 'JetBrains Mono', monospace; color: var(--emerald); }
+
+        .skill-bar-bg { height: 6px; background: #F0FDF4; border-radius: 9999px; overflow: hidden; border: 1px solid #D1FAE5; }
+
+        .skill-bar-fill { height: 100%; border-radius: 9999px; background: linear-gradient(90deg, var(--emerald), var(--emerald-bright)); width: 0; transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1); }
+
+        /* --- JOURNEY (EDUCATION) --- */
+        #journey { padding: 80px 0; }
+
+        .timeline { position: relative; padding-left: 32px; }
+
+        .timeline::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(to bottom, var(--emerald), #A7F3D0); border-radius: 9999px; }
+
+        .timeline-item { position: relative; margin-bottom: 36px; }
+
+        .timeline-dot { position: absolute; left: -39px; top: 6px; width: 16px; height: 16px; border-radius: 50%; background: var(--emerald); border: 3px solid white; box-shadow: 0 0 0 2px var(--emerald); }
+
+        .timeline-card { padding: 28px; transition: all 0.3s; }
+
+        .timeline-year { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; font-weight: 700; color: var(--emerald); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px; }
+
+        .timeline-title { font-family: 'Fraunces', serif; font-size: 1.3rem; font-weight: 700; color: var(--charcoal); margin-bottom: 4px; }
+
+        .timeline-place { font-size: 0.78rem; font-weight: 600; color: #52525B; margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
+
+        .timeline-place i { color: var(--emerald); }
+
+        .timeline-detail { font-size: 0.8rem; color: #71717A; line-height: 1.6; }
+
+        .cgpa-badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 9999px; background: var(--emerald-light); color: var(--emerald-dark); font-size: 0.75rem; font-weight: 700; font-family: 'JetBrains Mono', monospace; margin-top: 10px; }
+
+        /* --- CERTIFICATIONS --- */
+        #certifications { padding: 80px 0; background: rgba(240, 253, 244, 0.5); }
+
+        .certs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+
+        .cert-card { padding: 24px; display: flex; gap: 16px; align-items: flex-start; }
+
+        .cert-icon { width: 52px; height: 52px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; flex-shrink: 0; }
+
+        .cert-body .cert-source { font-size: 0.65rem; font-weight: 700; color: #A1A1AA; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4px; }
+
+        .cert-body .cert-title { font-family: 'Fraunces', serif; font-size: 1rem; font-weight: 700; color: var(--charcoal); margin-bottom: 6px; line-height: 1.3; }
+
+        .cert-body .cert-meta { font-size: 0.72rem; color: #71717A; }
+
+        .cert-score { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 9999px; background: var(--emerald-light); color: var(--emerald-dark); font-size: 0.65rem; font-weight: 700; font-family: 'JetBrains Mono', monospace; margin-top: 8px; }
+
+        /* --- ACHIEVEMENTS --- */
+        #leadership { padding: 80px 0; }
+
+        .achieve-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+
+        .achieve-card { padding: 28px; display: flex; gap: 16px; align-items: flex-start; }
+
+        .achieve-icon { width: 56px; height: 56px; border-radius: 18px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0; }
+
+        .achieve-title { font-family: 'Fraunces', serif; font-size: 1.05rem; font-weight: 700; color: var(--charcoal); margin-bottom: 6px; }
+
+        .achieve-desc { font-size: 0.78rem; color: #52525B; line-height: 1.6; }
+
+        /* --- CONNECT --- */
+        #connect { padding: 80px 0 100px; }
+
+        .connect-card { padding: 60px; text-align: center; background: linear-gradient(135deg, #064E3B, #059669, #10B981); border-radius: 32px; color: white; position: relative; overflow: hidden; }
+
+        .connect-card::before {
+            content: ''; position: absolute; inset: 0;
+            background: radial-gradient(circle at 30% 40%, rgba(255,255,255,0.08) 0%, transparent 60%),
+                        radial-gradient(circle at 70% 60%, rgba(255,255,255,0.05) 0%, transparent 50%);
+        }
+
+        .connect-card * { position: relative; }
+
+        .connect-eyebrow { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: #A7F3D0; margin-bottom: 16px; font-family: 'JetBrains Mono', monospace; }
+
+        .connect-title { font-family: 'Fraunces', serif; font-size: 2.8rem; font-weight: 400; line-height: 1.15; margin-bottom: 16px; }
+
+        .connect-desc { font-size: 1rem; color: #A7F3D0; max-width: 500px; margin: 0 auto 40px; line-height: 1.65; }
+
+        .connect-links { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin-bottom: 48px; }
+
+        .connect-link {
+            padding: 14px 24px; border-radius: 14px;
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white; text-decoration: none;
+            display: flex; align-items: center; gap: 10px;
+            font-size: 0.85rem; font-weight: 600;
+            transition: all 0.3s; backdrop-filter: blur(8px);
+        }
+
+        .connect-link:hover { background: rgba(255,255,255,0.22); transform: translateY(-2px); }
+
+        .connect-divider { border: none; border-top: 1px solid rgba(255,255,255,0.15); max-width: 400px; margin: 0 auto 32px; }
+
+        .connect-cta-btn {
+            padding: 16px 36px; border-radius: 9999px;
+            background: white; color: var(--emerald-dark);
+            font-weight: 700; font-size: 1rem;
+            text-decoration: none; display: inline-flex;
+            align-items: center; gap: 8px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+        }
+
+        .connect-cta-btn:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(0,0,0,0.25); }
+
+        /* --- FOOTER --- */
+        footer { text-align: center; padding: 28px; font-size: 0.78rem; color: #71717A; border-top: 1px solid #D1FAE5; }
+
+        /* --- COUNTER --- */
+        .counter-num { display: inline; }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 1024px) {
+            .hero-grid { grid-template-columns: 1fr; }
+            .snap-grid { grid-template-columns: repeat(2, 1fr); }
+            .skills-grid { grid-template-columns: 1fr 1fr; }
+            .project-card { grid-template-columns: 1fr; }
+            .proj-left { border-right: none; border-bottom: 1px solid #F4F4F5; }
+            .hero-title { font-size: 2.8rem; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .mobile-btn { display: block; }
+            .snap-grid { grid-template-columns: 1fr 1fr; }
+            .skills-grid { grid-template-columns: 1fr; }
+            .certs-grid { grid-template-columns: 1fr; }
+            .achieve-grid { grid-template-columns: 1fr; }
+            .connect-card { padding: 36px 24px; }
+            .connect-title { font-size: 2rem; }
+            .hero-title { font-size: 2.2rem; }
+        }
+
+        @media (max-width: 480px) {
+            .snap-grid { grid-template-columns: 1fr; }
+            .profile-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        /* Hidden class for filter */
+        .exp-card.hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <!-- ═══════════════════════════════ NAVBAR ═══════════════════════════════ -->
+    <nav id="navbar">
+        <div class="nav-inner">
+            <a href="#hero" class="brand">
+                <div class="brand-icon"><i class="fa-solid fa-code"></i></div>
+                Rajeswar<span class="brand-dot">.dev</span>
+            </a>
+            <div class="nav-links">
+                <a href="#hero">About</a>
+                <a href="#projects">Projects</a>
+                <a href="#skills">Skills</a>
+                <a href="#journey">Journey</a>
+                <a href="#certifications">Certifications</a>
+                <a href="#leadership">Achievements</a>
+                <a href="#connect" class="nav-cta">
+                    <i class="fa-solid fa-paper-plane" style="font-size:0.65rem;"></i>
+                    Get In Touch
+                </a>
+            </div>
+            <button class="mobile-btn" id="mobile-menu-btn" aria-label="Toggle menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+        <div class="mobile-menu" id="mobile-menu">
+            <a href="#hero">About Me</a>
+            <a href="#projects">Projects</a>
+            <a href="#skills">Technical Skills</a>
+            <a href="#journey">Education</a>
+            <a href="#certifications">Certifications</a>
+            <a href="#leadership">Achievements</a>
+            <a href="#connect" style="text-align:center; padding:12px; border-radius:12px; background:var(--emerald); color:white; font-weight:600;">Contact Rajeswar</a>
+        </div>
+    </nav>
+
+    <!-- ═══════════════════════════════ HERO ═══════════════════════════════ -->
+    <section id="hero">
+        <div class="section-inner">
+            <div class="hero-grid">
+
+                <!-- LEFT -->
+                <div class="reveal">
+                    <div class="badge-pill">
+                        <span class="badge-dot"></span>
+                        Open for Software Engineer / Developer Opportunities
+                    </div>
+
+                    <h1 class="hero-title">
+                        Building Full-Stack<br>
+                        Web Applications<br>
+                        <span class="accent">&amp; Smart Solutions.</span>
+                    </h1>
+
+                    <p class="hero-desc">
+                        I'm Rajeswar Prasad K, a final-year B.Tech Information Technology student at Panimalar Engineering College. I build real-world web applications using Java, Python, React.js, Firebase, and MySQL — from real-time medicine locator systems to smart campus navigation tools. Seeking opportunities at IT services, product companies, and GCCs.
+                    </p>
+
+                    <div class="cta-row">
+                        <a href="#projects" class="btn-primary">
+                            Explore Projects <i class="fa-solid fa-arrow-right" style="font-size:0.8rem;"></i>
+                        </a>
+                        <a href="mailto:mastermelody29@gmail.com" class="btn-secondary">
+                            <i class="fa-solid fa-envelope" style="color:var(--emerald);"></i>
+                            Contact Me
+                        </a>
+                    </div>
+
+                    <div class="focus-tags">
+                        <span class="focus-label">Focus Areas:</span>
+                        <span class="tag tag-emerald">Full-Stack Dev</span>
+                        <span class="tag tag-teal">React.js</span>
+                        <span class="tag tag-lime">Firebase</span>
+                        <span class="tag tag-amber">Java / Python</span>
+                        <span class="tag tag-emerald">SQL</span>
+                    </div>
+                </div>
+
+                <!-- RIGHT: Profile Card -->
+                <div class="reveal" style="transition-delay:150ms; display:flex; justify-content:center;">
+                    <div class="profile-card" style="max-width:400px; width:100%;">
+
+                        <div class="profile-img-wrap">
+                            <img src="images/profile.jpg" alt="Rajeswar Prasad K" 
+                                 onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'profile-initials\'>RK</div>';">
+                        </div>
+
+                        <h3 class="profile-name">Rajeswar Prasad K</h3>
+                        <p class="profile-role">Final Year B.Tech Information Technology</p>
+
+                        <div class="profile-meta">
+                            <span><i class="fa-solid fa-graduation-cap"></i> Panimalar Engineering College</span>
+                            <span class="sep">|</span>
+                            <span style="color:var(--emerald); font-family:'JetBrains Mono', monospace; font-weight:700;">
+                                <i class="fa-solid fa-book-open"></i> B.Tech IT (2023–2027)
+                            </span>
+                        </div>
+
+                        <div class="profile-grid">
+                            <div class="profile-item">
+                                <div class="pi-label"><i class="fa-solid fa-calendar-days"></i> BATCH</div>
+                                <div class="pi-value">2023 – 2027</div>
+                            </div>
+                            <div class="profile-item">
+                                <div class="pi-label"><i class="fa-solid fa-location-dot"></i> LOCATION</div>
+                                <div class="pi-value">Chennai, TN</div>
+                            </div>
+                            <div class="profile-item">
+                                <div class="pi-label"><i class="fa-solid fa-star"></i> CGPA</div>
+                                <div class="pi-value">7.48 / 10</div>
+                            </div>
+                            <div class="profile-item">
+                                <div class="pi-label"><i class="fa-solid fa-user-check"></i> AVAILABILITY</div>
+                                <div class="pi-value" style="font-family:'Manrope',sans-serif; font-size:0.7rem; line-height:1.3;">Full-Time /<br>Internships</div>
+                            </div>
+                        </div>
+
+                        <div class="cert-badge">
+                            <div class="cert-badge-icon"><i class="fa-solid fa-award"></i></div>
+                            <div style="flex:1;">
+                                <div class="cert-badge-label">VERIFIED CERTIFICATION</div>
+                                <div class="cert-badge-title">NPTEL Elite — Programming in Java (81%)</div>
+                            </div>
+                            <span class="cert-badge-pill">Elite</span>
+                        </div>
+
+                        <div class="exploring-row">
+                            <span class="exploring-label">TECH:</span>
+                            <span class="tag tag-emerald" style="font-size:0.6rem;">React.js</span>
+                            <span class="tag tag-teal" style="font-size:0.6rem;">Firebase</span>
+                            <span class="tag tag-lime" style="font-size:0.6rem;">Java / Python</span>
+                            <span class="tag tag-amber" style="font-size:0.6rem;">SQL</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════ SNAPSHOT ═══════════════════════════════ -->
+    <section id="snapshot">
+        <div class="section-inner" style="position:relative;">
+            <div class="snapshot-header reveal">
+                <div>
+                    <div class="section-eyebrow"><i class="fa-solid fa-chart-simple"></i> TECHNICAL PROOF</div>
+                    <h2 class="section-title">Engineering Snapshot</h2>
+                </div>
+                <p style="font-size:0.72rem; color:#71717A; max-width:300px; line-height:1.6;">
+                    Quantitative evidence of academic projects, industry certifications, languages mastered, and academic performance.
+                </p>
+            </div>
+
+            <div class="snap-grid reveal">
+
+                <div class="snap-card">
+                    <div class="top-bar" style="background: var(--emerald);"></div>
+                    <div class="card-head">
+                        <div class="card-icon" style="background:#ECFDF5; color:var(--emerald);"><i class="fa-solid fa-code-commit"></i></div>
+                        <span class="card-pill" style="background:#ECFDF5; color:var(--emerald-dark);">PRACTICAL BUILDS</span>
+                    </div>
+                    <div class="big-num" style="color:var(--emerald);"><span class="counter" data-target="2">0</span>+</div>
+                    <h4>Projects Built</h4>
+                    <p>Full-stack web apps including real-time medicine locator and smart campus navigation system.</p>
+                </div>
+
+                <div class="snap-card">
+                    <div class="top-bar" style="background: var(--teal);"></div>
+                    <div class="card-head">
+                        <div class="card-icon" style="background:#F0FDFA; color:var(--teal);"><i class="fa-solid fa-code"></i></div>
+                        <span class="card-pill" style="background:#F0FDFA; color:var(--teal);">LANGUAGES</span>
+                    </div>
+                    <div class="big-num" style="color:var(--teal);"><span class="counter" data-target="4">0</span>+</div>
+                    <h4>Programming Languages</h4>
+                    <p>Proficient in Java, Python, JavaScript, and SQL for full-stack application development.</p>
+                </div>
+
+                <div class="snap-card">
+                    <div class="top-bar" style="background: #D97706;"></div>
+                    <div class="card-head">
+                        <div class="card-icon" style="background:#FFFBEB; color:#D97706;"><i class="fa-solid fa-certificate"></i></div>
+                        <span class="card-pill" style="background:#FFFBEB; color:#92400E;">CREDENTIALS</span>
+                    </div>
+                    <div class="big-num" style="color:#D97706;"><span class="counter" data-target="4">0</span>+</div>
+                    <h4>Certifications Earned</h4>
+                    <p>Industry credentials from NPTEL, NASSCOM, HackerRank, and Infosys Springboard.</p>
+                </div>
+
+                <div class="snap-card">
+                    <div class="top-bar" style="background: #E11D48;"></div>
+                    <div class="card-head">
+                        <div class="card-icon" style="background:#FFF1F2; color:#E11D48;"><i class="fa-solid fa-graduation-cap"></i></div>
+                        <span class="card-pill" style="background:#FFF1F2; color:#E11D48;">ACADEMICS</span>
+                    </div>
+                    <div class="big-num" style="color:#E11D48;">7.48 <span style="font-size:0.9rem; color:#A1A1AA; font-family:'Manrope',sans-serif; font-weight:600;">CGPA</span></div>
+                    <h4>Academic Performance</h4>
+                    <p>B.Tech Information Technology<br>Panimalar Engineering College<br>2023 – 2027</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════ PROJECTS ═══════════════════════════════ -->
+    <section id="projects">
+        <div class="section-inner">
+            <div class="section-header reveal">
+                <div>
+                    <div class="section-eyebrow"><i class="fa-solid fa-folder-open"></i> HANDS-ON TECHNICAL WORK</div>
+                    <h2 class="section-title">Projects &amp; Technical Work</h2>
+                </div>
+                <p style="font-size:0.82rem; color:#52525B; max-width:380px; line-height:1.65;">
+                    Real-world web applications built using modern tech stacks, solving practical problems in healthcare and campus life.
+                </p>
+            </div>
+
+            <div class="filter-row reveal">
+                <button class="filter-btn active" data-filter="all" id="filter-all">All Projects (2)</button>
+                <button class="filter-btn" data-filter="web" id="filter-web">Web &amp; Firebase</button>
+                <button class="filter-btn" data-filter="react" id="filter-react">React &amp; Maps</button>
+            </div>
+
+            <div class="projects-list">
+
+                <!-- PROJECT 1 -->
+                <div class="exp-card data-card project-card reveal" data-category="web">
+                    <div class="proj-left">
+                        <div class="proj-badges">
+                            <span class="proj-num">PROJ-01</span>
+                            <span class="proj-category">Web &amp; Firebase</span>
+                            <span style="padding:4px 12px; border-radius:9999px; background:#F7FEE7; color:#3F6212; font-size:0.7rem; font-weight:700;">Jul – Sep 2025</span>
+                        </div>
+
+                        <div class="proj-icon-row">
+                            <div class="proj-icon" style="background:#ECFDF5; border:1px solid #A7F3D0;">
+                                <i class="fa-solid fa-kit-medical" style="color:var(--emerald);"></i>
+                            </div>
+                            <h3 class="proj-title">Real-Time Medicine Availability &amp; Locator System</h3>
+                        </div>
+
+                        <p class="proj-desc">
+                            A web application that helps users locate nearby pharmacies and check medicine availability in real time, using location-based search and Firebase for efficient data management.
+                        </p>
+
+                        <div class="proj-details">
+                            <div class="proj-detail-box">
+                                <div class="detail-icon" style="background:#ECFDF5; color:var(--emerald);"><i class="fa-solid fa-circle-exclamation"></i></div>
+                                <div>
+                                    <div class="detail-label" style="color:var(--emerald);">Problem</div>
+                                    <div class="detail-text">People in need of urgent medicines face delays finding the right pharmacy with stock, especially during odd hours or emergencies.</div>
+                                </div>
+                            </div>
+                            <div class="proj-detail-box">
+                                <div class="detail-icon" style="background:#F0FDFA; color:var(--teal);"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+                                <div>
+                                    <div class="detail-label" style="color:var(--teal);">Approach &amp; Architecture</div>
+                                    <div class="detail-text">Built responsive UI with HTML5/CSS3/JS. Used Firebase Realtime Database for medicine inventory management and location-based search API integration.</div>
+                                </div>
+                            </div>
+                            <div class="proj-detail-box">
+                                <div class="detail-icon" style="background:#FFF1F2; color:#E11D48;"><i class="fa-solid fa-bullseye"></i></div>
+                                <div>
+                                    <div class="detail-label" style="color:#E11D48;">Outcome</div>
+                                    <div class="detail-text">Delivered a fully functional real-time locator with responsive design, reducing medicine search time significantly for users.</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tech-stack-section">
+                            <div class="tech-label">Tech Stack</div>
+                            <div class="tech-tags">
+                                <span class="tech-tag" style="background:#ECFDF5; color:var(--emerald-dark);">HTML5</span>
+                                <span class="tech-tag" style="background:#F0FDFA; color:var(--teal);">CSS3</span>
+                                <span class="tech-tag" style="background:#FFFBEB; color:#92400E;">JavaScript</span>
+                                <span class="tech-tag" style="background:#FFF7ED; color:#C2410C;">Firebase</span>
+                            </div>
+                        </div>
+
+                        <div class="proj-links">
+                            <a href="https://github.com/rajesh-kavipurapu" target="_blank" class="proj-link">
+                                <i class="fa-brands fa-github" style="font-size:1rem;"></i> GitHub Repository
+                                <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:0.65rem;"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="proj-right">
+                        <div class="demo-header">
+                            <div class="demo-title"><i class="fa-solid fa-display" style="color:var(--emerald);"></i> Interactive Demo</div>
+                            <span class="demo-badge">Firebase Realtime DB</span>
+                        </div>
+
+                        <div class="demo-box">
+                            <p class="demo-desc">Search for a medicine to check simulated availability near you:</p>
+                            <div class="demo-input-row">
+                                <input type="text" id="med-search" class="demo-input" placeholder="e.g. Paracetamol, Aspirin...">
+                                <button class="demo-btn" onclick="searchMedicine()">Search</button>
+                            </div>
+                            <div class="demo-result" id="med-result"></div>
+                        </div>
+
+                        <div class="demo-box">
+                            <p class="demo-desc">Quick search — select a common medicine:</p>
+                            <div class="demo-chip-row">
+                                <button class="demo-chip" onclick="quickSearch('Paracetamol')">Paracetamol</button>
+                                <button class="demo-chip" onclick="quickSearch('Aspirin')">Aspirin</button>
+                                <button class="demo-chip" onclick="quickSearch('Ibuprofen')">Ibuprofen</button>
+                                <button class="demo-chip" onclick="quickSearch('Amoxicillin')">Amoxicillin</button>
+                            </div>
+                            <div class="demo-result" id="quick-result"></div>
+                        </div>
+
+                        <div style="padding:16px; background:#F0FDF4; border-radius:12px; border:1px solid #A7F3D0;">
+                            <div style="font-size:0.65rem; font-weight:700; color:#A1A1AA; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:8px;">FIREBASE ARCHITECTURE</div>
+                            <div style="display:flex; flex-direction:column; gap:6px;">
+                                <div style="display:flex; align-items:center; gap:8px; font-size:0.72rem; color:#065F46;">
+                                    <i class="fa-solid fa-database" style="color:var(--emerald); width:14px;"></i>
+                                    Medicine Inventory → Firebase Realtime DB
+                                </div>
+                                <div style="display:flex; align-items:center; gap:8px; font-size:0.72rem; color:#065F46;">
+                                    <i class="fa-solid fa-location-dot" style="color:var(--emerald); width:14px;"></i>
+                                    Pharmacy Locations → Geolocation API
+                                </div>
+                                <div style="display:flex; align-items:center; gap:8px; font-size:0.72rem; color:#065F46;">
+                                    <i class="fa-solid fa-magnifying-glass" style="color:var(--emerald); width:14px;"></i>
+                                    Search Results → Firebase Query Engine
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PROJECT 2 -->
+                <div class="exp-card data-card project-card reveal" data-category="react">
+                    <div class="proj-left">
+                        <div class="proj-badges">
+                            <span class="proj-num">PROJ-02</span>
+                            <span class="proj-category" style="background:#EDE9FE; color:#5B21B6;">React &amp; Maps</span>
+                            <span style="padding:4px 12px; border-radius:9999px; background:#F7FEE7; color:#3F6212; font-size:0.7rem; font-weight:700;">Feb – Apr 2026</span>
+                        </div>
+
+                        <div class="proj-icon-row">
+                            <div class="proj-icon" style="background:#EDE9FE; border:1px solid #DDD6FE;">
+                                <i class="fa-solid fa-map-location-dot" style="color:#7C3AED;"></i>
+                            </div>
+                            <h3 class="proj-title">Smart Campus Navigation &amp; Bus Tracking System</h3>
+                        </div>
+
+                        <p class="proj-desc">
+                            A React-based smart campus web app with integrated real-time bus tracking and interactive navigation using Google Maps API and Dijkstra's shortest path algorithm.
+                        </p>
+
+                        <div class="proj-details">
+                            <div class="proj-detail-box">
+                                <div class="detail-icon" style="background:#EDE9FE; color:#7C3AED;"><i class="fa-solid fa-circle-exclamation"></i></div>
+                                <div>
+                                    <div class="detail-label" style="color:#7C3AED;">Problem</div>
+                                    <div class="detail-text">Students and faculty struggle with campus navigation and lack real-time visibility into bus locations, causing missed buses and navigation confusion.</div>
+                                </div>
+                            </div>
+                            <div class="proj-detail-box">
+                                <div class="detail-icon" style="background:#F0FDFA; color:var(--teal);"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+                                <div>
+                                    <div class="detail-label" style="color:var(--teal);">Approach &amp; Architecture</div>
+                                    <div class="detail-text">Built with React.js + Firebase for real-time GPS bus tracking. Implemented Dijkstra's algorithm for optimal route calculation. Integrated Google Maps API for interactive maps and live route updates.</div>
+                                </div>
+                            </div>
+                            <div class="proj-detail-box">
+                                <div class="detail-icon" style="background:#FFF1F2; color:#E11D48;"><i class="fa-solid fa-bullseye"></i></div>
+                                <div>
+                                    <div class="detail-label" style="color:#E11D48;">Outcome</div>
+                                    <div class="detail-text">Delivered a scalable, responsive campus app with live bus tracking, optimal navigation routes, and real-time updates serving students, faculty, and visitors.</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tech-stack-section">
+                            <div class="tech-label">Tech Stack</div>
+                            <div class="tech-tags">
+                                <span class="tech-tag" style="background:#EDE9FE; color:#5B21B6;">React.js</span>
+                                <span class="tech-tag" style="background:#FFFBEB; color:#92400E;">JavaScript</span>
+                                <span class="tech-tag" style="background:#ECFDF5; color:var(--emerald-dark);">HTML5 / CSS3</span>
+                                <span class="tech-tag" style="background:#FFF7ED; color:#C2410C;">Firebase</span>
+                                <span class="tech-tag" style="background:#F0FDFA; color:var(--teal);">Google Maps API</span>
+                            </div>
+                        </div>
+
+                        <div class="proj-links">
+                            <a href="https://github.com/rajesh-kavipurapu" target="_blank" class="proj-link">
+                                <i class="fa-brands fa-github" style="font-size:1rem;"></i> GitHub Repository
+                                <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:0.65rem;"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="proj-right">
+                        <div class="demo-header">
+                            <div class="demo-title"><i class="fa-solid fa-route" style="color:#7C3AED;"></i> Interactive Demo</div>
+                            <span class="demo-badge" style="color:#7C3AED;">Dijkstra's Algorithm</span>
+                        </div>
+
+                        <div class="demo-box">
+                            <p class="demo-desc">Select campus locations to calculate optimal route:</p>
+                            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px;">
+                                <div>
+                                    <div style="font-size:0.65rem; font-weight:700; color:#A1A1AA; margin-bottom:6px;">FROM</div>
+                                    <select id="route-from" class="demo-input" style="width:100%;">
+                                        <option value="main-gate">Main Gate</option>
+                                        <option value="library">Library</option>
+                                        <option value="canteen">Canteen</option>
+                                        <option value="admin">Admin Block</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <div style="font-size:0.65rem; font-weight:700; color:#A1A1AA; margin-bottom:6px;">TO</div>
+                                    <select id="route-to" class="demo-input" style="width:100%;">
+                                        <option value="it-dept">IT Department</option>
+                                        <option value="lab">Computer Lab</option>
+                                        <option value="hostel">Hostel Block</option>
+                                        <option value="sports">Sports Ground</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button class="demo-btn" onclick="calculateRoute()" style="width:100%;">
+                                <i class="fa-solid fa-route"></i> Calculate Optimal Route
+                            </button>
+                        </div>
+
+                        <div class="route-map" id="route-result">
+                            <div style="font-size:0.65rem; font-weight:700; color:#065F46; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:12px; display:flex; align-items:center; gap:6px;">
+                                <i class="fa-solid fa-check-circle"></i> OPTIMAL ROUTE FOUND (DIJKSTRA)
+                            </div>
+                            <div id="route-steps"></div>
+                            <div style="margin-top:12px; padding-top:10px; border-top:1px solid #A7F3D0; display:flex; gap:16px; font-size:0.7rem; color:#065F46;">
+                                <span><i class="fa-solid fa-clock"></i> <strong id="route-time"></strong></span>
+                                <span><i class="fa-solid fa-ruler"></i> <strong id="route-dist"></strong></span>
+                            </div>
+                        </div>
+
+                        <div style="padding:16px; background:#F5F3FF; border-radius:12px; border:1px solid #DDD6FE; margin-top:12px;">
+                            <div style="font-size:0.65rem; font-weight:700; color:#A1A1AA; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:8px;">LIVE BUS STATUS</div>
+                            <div style="display:flex; flex-direction:column; gap:8px;">
+                                <div style="display:flex; align-items:center; justify-content:space-between; font-size:0.72rem;">
+                                    <span style="color:#4C1D95;"><i class="fa-solid fa-bus" style="color:#7C3AED;"></i> Bus Route A (Campus ↔ Gate)</span>
+                                    <span style="padding:2px 8px; border-radius:9999px; background:#DCFCE7; color:#166534; font-size:0.6rem; font-weight:700;">ON TIME</span>
+                                </div>
+                                <div style="display:flex; align-items:center; justify-content:space-between; font-size:0.72rem;">
+                                    <span style="color:#4C1D95;"><i class="fa-solid fa-bus" style="color:#7C3AED;"></i> Bus Route B (Hostel ↔ Main)</span>
+                                    <span style="padding:2px 8px; border-radius:9999px; background:#FEF3C7; color:#92400E; font-size:0.6rem; font-weight:700;">5 MIN DELAY</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════ SKILLS ═══════════════════════════════ -->
+    <section id="skills">
+        <div class="section-inner">
+            <div class="section-header reveal">
+                <div>
+                    <div class="section-eyebrow"><i class="fa-solid fa-microchip"></i> TECHNICAL EXPERTISE</div>
+                    <h2 class="section-title">Skills &amp; Technologies</h2>
+                </div>
+                <p style="font-size:0.82rem; color:#52525B; max-width:380px; line-height:1.65;">
+                    A full-stack skill set spanning programming languages, frontend frameworks, databases, and cloud tools.
+                </p>
+            </div>
+
+            <div class="skills-grid reveal">
+
+                <div class="data-card skill-card">
+                    <div class="skill-card-header">
+                        <div class="skill-card-icon" style="background:#ECFDF5; color:var(--emerald);"><i class="fa-solid fa-laptop-code"></i></div>
+                        <div>
+                            <div class="skill-card-title">Programming Languages</div>
+                            <div class="skill-card-sub">Core development languages</div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-item-top">
+                            <div class="skill-name"><i class="fa-brands fa-java" style="color:#E76F00;"></i> Java</div>
+                            <div class="skill-pct">88%</div>
+                        </div>
+                        <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="88" style="background:linear-gradient(90deg,#E76F00,#F59E0B);"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-item-top">
+                            <div class="skill-name"><i class="fa-brands fa-python" style="color:#3776AB;"></i> Python</div>
+                            <div class="skill-pct">78%</div>
+                        </div>
+                        <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="78" style="background:linear-gradient(90deg,#3776AB,#4ECDC4);"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-item-top">
+                            <div class="skill-name"><i class="fa-brands fa-js" style="color:#F7DF1E;"></i> JavaScript</div>
+                            <div class="skill-pct">85%</div>
+                        </div>
+                        <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="85" style="background:linear-gradient(90deg,#F7DF1E,#F59E0B);"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-item-top">
+                            <div class="skill-name"><i class="fa-solid fa-database" style="color:var(--emerald);"></i> SQL</div>
+                            <div class="skill-pct">90%</div>
+                        </div>
+                        <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="90"></div></div>
+                    </div>
+                </div>
+
+                <div class="data-card skill-card">
+                    <div class="skill-card-header">
+                        <div class="skill-card-icon" style="background:#EDE9FE; color:#7C3AED;"><i class="fa-brands fa-react"></i></div>
+                        <div>
+                            <div class="skill-card-title">Frontend Development</div>
+                            <div class="skill-card-sub">UI/UX technologies</div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-item-top">
+                            <div class="skill-name"><i class="fa-brands fa-react" style="color:#61DAFB;"></i> React.js</div>
+                            <div class="skill-pct">80%</div>
+                        </div>
+                        <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="80" style="background:linear-gradient(90deg,#61DAFB,#5B21B6);"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-item-top">
+                            <div class="skill-name"><i class="fa-brands fa-html5" style="color:#E34F26;"></i> HTML5</div>
+                            <div class="skill-pct">92%</div>
+                        </div>
+                        <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="92" style="background:linear-gradient(90deg,#E34F26,#F59E0B);"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-item-top">
+                            <div class="skill-name"><i class="fa-brands fa-css3-alt" style="color:#1572B6;"></i> CSS3</div>
+                            <div class="skill-pct">88%</div>
+                        </div>
+                        <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="88" style="background:linear-gradient(90deg,#1572B6,#06B6D4);"></div></div>
+                    </div>
+                </div>
+
+                <div class="data-card skill-card">
+                    <div class="skill-card-header">
+                        <div class="skill-card-icon" style="background:#FFF7ED; color:#C2410C;"><i class="fa-solid fa-server"></i></div>
+                        <div>
+                            <div class="skill-card-title">Databases &amp; Cloud</div>
+                            <div class="skill-card-sub">Data storage &amp; backend services</div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-item-top">
+                            <div class="skill-name"><i class="fa-solid fa-database" style="color:#00758F;"></i> MySQL</div>
+                            <div class="skill-pct">85%</div>
+                        </div>
+                        <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="85" style="background:linear-gradient(90deg,#00758F,#059669);"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-item-top">
+                            <div class="skill-name"><i class="fa-solid fa-fire" style="color:#FFCA28;"></i> Firebase</div>
+                            <div class="skill-pct">82%</div>
+                        </div>
+                        <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="82" style="background:linear-gradient(90deg,#FFCA28,#F59E0B);"></div></div>
+                    </div>
+                    <div style="margin-top:20px; padding:14px; background:#F0FDF4; border-radius:12px; border:1px solid #A7F3D0;">
+                        <div style="font-size:0.65rem; font-weight:700; color:#A1A1AA; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:8px;">LANGUAGES KNOWN</div>
+                        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                            <span class="tag tag-emerald">English</span>
+                            <span class="tag tag-teal">Telugu</span>
+                            <span class="tag tag-lime">Tamil</span>
+                            <span class="tag tag-amber">Hindi</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════ JOURNEY (EDUCATION) ═══════════════════════════════ -->
+    <section id="journey">
+        <div class="section-inner">
+            <div class="section-header reveal">
+                <div>
+                    <div class="section-eyebrow"><i class="fa-solid fa-graduation-cap"></i> ACADEMIC JOURNEY</div>
+                    <h2 class="section-title">Education &amp; Journey</h2>
+                </div>
+                <p style="font-size:0.82rem; color:#52525B; max-width:380px; line-height:1.65;">
+                    My academic path building the foundation for a career in software engineering and information technology.
+                </p>
+            </div>
+
+            <div class="timeline reveal">
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="data-card timeline-card">
+                        <div class="timeline-year"><i class="fa-solid fa-calendar"></i> 2023 — 2027 (Current)</div>
+                        <div class="timeline-title">Bachelor of Technology — Information Technology</div>
+                        <div class="timeline-place"><i class="fa-solid fa-building-columns"></i> Panimalar Engineering College, Chennai, India</div>
+                        <div class="timeline-detail">
+                            Pursuing B.Tech in Information Technology with strong focus on software development, web technologies, data structures, algorithms, and database management. Actively building real-world projects and earning industry certifications alongside academics.
+                        </div>
+                        <div class="cgpa-badge"><i class="fa-solid fa-star"></i> CGPA: 7.48 / 10</div>
+                        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;">
+                            <span class="tag tag-emerald">Software Engineering</span>
+                            <span class="tag tag-teal">Data Structures</span>
+                            <span class="tag tag-lime">Web Technologies</span>
+                            <span class="tag tag-amber">Database Management</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot" style="background:#D97706; box-shadow:0 0 0 2px #D97706;"></div>
+                    <div class="data-card timeline-card">
+                        <div class="timeline-year" style="color:#D97706;"><i class="fa-solid fa-calendar"></i> 2021 — 2023</div>
+                        <div class="timeline-title">Higher Secondary Education (HSC — Class XII)</div>
+                        <div class="timeline-place"><i class="fa-solid fa-school"></i> Balalok Matriculation Higher Secondary School, Chennai, India</div>
+                        <div class="timeline-detail">
+                            Completed Higher Secondary Certificate with a strong performance in core science subjects, laying the foundation for engineering studies.
+                        </div>
+                        <div class="cgpa-badge" style="background:#FFFBEB; color:#92400E; border:none;">
+                            <i class="fa-solid fa-percent"></i> Class XII: 78.3% &nbsp;|&nbsp; Class X: 70%
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════ CERTIFICATIONS ═══════════════════════════════ -->
+    <section id="certifications">
+        <div class="section-inner">
+            <div class="section-header reveal">
+                <div>
+                    <div class="section-eyebrow"><i class="fa-solid fa-certificate"></i> INDUSTRY CREDENTIALS</div>
+                    <h2 class="section-title">Certifications</h2>
+                </div>
+                <p style="font-size:0.82rem; color:#52525B; max-width:380px; line-height:1.65;">
+                    Verified credentials from top industry platforms demonstrating domain expertise in Java, SQL, and Python.
+                </p>
+            </div>
+
+            <div class="certs-grid reveal">
+
+                <div class="data-card cert-card">
+                    <div class="cert-icon" style="background:#ECFDF5; color:var(--emerald-dark);"><i class="fa-solid fa-award"></i></div>
+                    <div class="cert-body">
+                        <div class="cert-source">NPTEL — IIT Kharagpur</div>
+                        <div class="cert-title">Elite — Programming in Java</div>
+                        <div class="cert-meta">Jan – Apr 2026 &nbsp;|&nbsp; National Programme on Technology Enhanced Learning</div>
+                        <div class="cert-score"><i class="fa-solid fa-star" style="font-size:0.6rem;"></i> Score: 81% — Elite Category</div>
+                    </div>
+                </div>
+
+                <div class="data-card cert-card">
+                    <div class="cert-icon" style="background:#FFFBEB; color:#D97706;"><i class="fa-solid fa-medal"></i></div>
+                    <div class="cert-body">
+                        <div class="cert-source">FutureSkills Prime (NASSCOM &amp; MeitY)</div>
+                        <div class="cert-title">Software Programmer — Java (Gold Category)</div>
+                        <div class="cert-meta">Apr 2026 &nbsp;|&nbsp; National Association of Software and Service Companies</div>
+                        <div class="cert-score" style="background:#FFFBEB; color:#92400E;"><i class="fa-solid fa-trophy" style="font-size:0.6rem;"></i> Gold Category</div>
+                    </div>
+                </div>
+
+                <div class="data-card cert-card">
+                    <div class="cert-icon" style="background:#F0FDF4; color:#15803D;"><i class="fa-brands fa-hackerrank"></i></div>
+                    <div class="cert-body">
+                        <div class="cert-source">HackerRank</div>
+                        <div class="cert-title">Skill Certification — SQL (Advanced)</div>
+                        <div class="cert-meta">Apr 2026 &nbsp;|&nbsp; HackerRank Skill Certification Program</div>
+                        <div class="cert-score"><i class="fa-solid fa-shield-halved" style="font-size:0.6rem;"></i> Advanced Level</div>
+                    </div>
+                </div>
+
+                <div class="data-card cert-card">
+                    <div class="cert-icon" style="background:#EFF6FF; color:#1D4ED8;"><i class="fa-brands fa-python"></i></div>
+                    <div class="cert-body">
+                        <div class="cert-source">Infosys Springboard</div>
+                        <div class="cert-title">Basics of Python</div>
+                        <div class="cert-meta">Sep 2024 &nbsp;|&nbsp; Infosys Springboard Learning Platform</div>
+                        <div class="cert-score" style="background:#EFF6FF; color:#1E40AF;"><i class="fa-solid fa-check-circle" style="font-size:0.6rem;"></i> Completed</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════ ACHIEVEMENTS ═══════════════════════════════ -->
+    <section id="leadership">
+        <div class="section-inner">
+            <div class="section-header reveal">
+                <div>
+                    <div class="section-eyebrow"><i class="fa-solid fa-trophy"></i> BEYOND ACADEMICS</div>
+                    <h2 class="section-title">Achievements &amp; Activities</h2>
+                </div>
+                <p style="font-size:0.82rem; color:#52525B; max-width:380px; line-height:1.65;">
+                    Recognition and accomplishments that reflect both technical excellence and unique personal talents.
+                </p>
+            </div>
+
+            <div class="achieve-grid reveal">
+
+                <div class="data-card achieve-card">
+                    <div class="achieve-icon" style="background:#ECFDF5; color:var(--emerald-dark);"><i class="fa-brands fa-hackerrank"></i></div>
+                    <div>
+                        <div class="achieve-title">HackerRank SQL 5-Star Badge &amp; Advanced Certification</div>
+                        <div class="achieve-desc">
+                            Earned the prestigious HackerRank SQL 5-Star Badge alongside the HackerRank SQL (Advanced) Skill Certification — demonstrating mastery of complex SQL queries, optimization, and database problem-solving.
+                        </div>
+                        <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;">
+                            <span class="tag tag-emerald">SQL Advanced</span>
+                            <span class="tag tag-teal">5-Star Badge</span>
+                            <span class="tag tag-lime">HackerRank</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="data-card achieve-card">
+                    <div class="achieve-icon" style="background:#FFFBEB; color:#D97706;"><i class="fa-solid fa-music"></i></div>
+                    <div>
+                        <div class="achieve-title">Top 25 Contestant — Zee Tamil Sa Re Ga Ma Pa Seniors Season 6</div>
+                        <div class="achieve-desc">
+                            Selected among the Top 25 contestants in the prestigious Zee Tamil Sa Re Ga Ma Pa – Seniors Season 6, becoming the <strong>first student from the Information Technology department</strong> to achieve this remarkable recognition — showcasing talent, discipline, and an ability to excel beyond the technical world.
+                        </div>
+                        <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;">
+                            <span class="tag" style="background:#FFF7ED; border:1px solid #FED7AA; color:#C2410C;">🏆 Top 25</span>
+                            <span class="tag tag-amber">Zee Tamil</span>
+                            <span class="tag tag-lime">First from IT Dept</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════ CONNECT ═══════════════════════════════ -->
+    <section id="connect">
+        <div class="section-inner">
+            <div class="connect-card reveal">
+                <div class="connect-eyebrow">LET'S BUILD SOMETHING TOGETHER</div>
+                <h2 class="connect-title">Open to Opportunities &amp;<br><em style="font-style:italic; font-weight:300;">Collaborations</em></h2>
+                <p class="connect-desc">
+                    I'm actively seeking Software Engineer / Software Developer roles at IT services companies, product-based firms, and Global Capability Centers (GCCs). Let's connect!
+                </p>
+
+                <div class="connect-links">
+                    <a href="mailto:mastermelody29@gmail.com" class="connect-link">
+                        <i class="fa-solid fa-envelope"></i>
+                        mastermelody29@gmail.com
+                    </a>
+                    <a href="https://github.com/rajesh-kavipurapu" target="_blank" class="connect-link">
+                        <i class="fa-brands fa-github"></i>
+                        github.com/rajesh-kavipurapu
+                    </a>
+                    <a href="https://www.linkedin.com/in/rajesh-kavipurapu" target="_blank" class="connect-link">
+                        <i class="fa-brands fa-linkedin"></i>
+                        linkedin.com/in/rajesh-kavipurapu
+                    </a>
+                    <a href="tel:+919962816210" class="connect-link">
+                        <i class="fa-solid fa-phone"></i>
+                        +91 99628 16210
+                    </a>
+                </div>
+
+                <hr class="connect-divider">
+
+                <a href="mailto:mastermelody29@gmail.com" class="connect-cta-btn">
+                    <i class="fa-solid fa-paper-plane" style="color:var(--emerald);"></i>
+                    Send Me a Message
+                    <i class="fa-solid fa-arrow-right" style="color:var(--emerald); font-size:0.85rem;"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════ FOOTER ═══════════════════════════════ -->
+    <footer>
+        <p>© 2026 Rajeswar Prasad K &nbsp;·&nbsp; Chennai, Tamil Nadu, India &nbsp;·&nbsp; Built with ❤️ &amp; <span style="color:var(--emerald); font-weight:700;">HTML/CSS/JS</span></p>
+    </footer>
+
+
+    <!-- ═══════════════════════════════ JAVASCRIPT ═══════════════════════════════ -->
+    <script>
+        // ── Mobile Menu ──
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => {
+            const isOpen = mobileMenu.style.display === 'flex';
+            mobileMenu.style.display = isOpen ? 'none' : 'flex';
+            mobileBtn.innerHTML = isOpen ? '<i class="fa-solid fa-bars"></i>' : '<i class="fa-solid fa-xmark"></i>';
+        });
+
+        // Close mobile menu on link click
+        mobileMenu.querySelectorAll('a').forEach(a => {
+            a.addEventListener('click', () => {
+                mobileMenu.style.display = 'none';
+                mobileBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+            });
+        });
+
+        // ── Reveal on Scroll ──
+        const revealEls = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        revealEls.forEach(el => revealObserver.observe(el));
+
+        // ── Counter Animation ──
+        const counters = document.querySelectorAll('.counter');
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = parseInt(entry.target.dataset.target);
+                    let current = 0;
+                    const step = Math.ceil(target / 30);
+                    const interval = setInterval(() => {
+                        current = Math.min(current + step, target);
+                        entry.target.textContent = current;
+                        if (current >= target) clearInterval(interval);
+                    }, 50);
+                    counterObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+        counters.forEach(c => counterObserver.observe(c));
+
+        // ── Skill Bar Animation ──
+        const skillBars = document.querySelectorAll('.skill-bar-fill');
+        const barObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const width = entry.target.dataset.width;
+                    setTimeout(() => { entry.target.style.width = width + '%'; }, 200);
+                    barObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.3 });
+        skillBars.forEach(b => barObserver.observe(b));
+
+        // ── Project Filter ──
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filter = btn.dataset.filter;
+                document.querySelectorAll('.exp-card').forEach(card => {
+                    if (filter === 'all' || card.dataset.category === filter) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // ── Medicine Search Demo ──
+        const medicineDB = {
+            'paracetamol': [
+                { name: 'Apollo Pharmacy (0.3 km)', stock: 'In Stock (47 units)', time: '2 min away' },
+                { name: 'MedPlus (0.8 km)', stock: 'In Stock (23 units)', time: '5 min away' },
+            ],
+            'aspirin': [
+                { name: 'Wellness Forever (0.5 km)', stock: 'In Stock (15 units)', time: '3 min away' },
+                { name: 'Apollo Pharmacy (0.3 km)', stock: 'In Stock (8 units)', time: '2 min away' },
+            ],
+            'ibuprofen': [
+                { name: 'MedPlus (0.8 km)', stock: 'In Stock (31 units)', time: '5 min away' },
+                { name: 'Netmeds Store (1.2 km)', stock: 'Low Stock (4 units)', time: '8 min away' },
+            ],
+            'amoxicillin': [
+                { name: 'Apollo Pharmacy (0.3 km)', stock: 'In Stock (12 units)', time: '2 min away' },
+            ]
+        };
+
+        function getMedicineHTML(results) {
+            if (!results || results.length === 0) {
+                return '<span style="color:#DC2626;"><i class="fa-solid fa-circle-xmark"></i> No nearby pharmacies found with this medicine.</span>';
+            }
+            return results.map(r => `
+                <div style="padding:8px 0; border-bottom:1px solid #D1FAE5; last-child:border-none;">
+                    <div style="font-weight:700; font-size:0.8rem; color:#065F46;"><i class="fa-solid fa-location-dot" style="color:var(--emerald);"></i> ${r.name}</div>
+                    <div style="font-size:0.7rem; color:#52525B; margin-top:2px;">
+                        <span style="background:#DCFCE7; color:#166534; padding:1px 6px; border-radius:4px; font-weight:600;">${r.stock}</span>
+                        &nbsp; <i class="fa-solid fa-clock" style="color:#A1A1AA;"></i> ${r.time}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function searchMedicine() {
+            const query = document.getElementById('med-search').value.trim().toLowerCase();
+            const resultEl = document.getElementById('med-result');
+            if (!query) { resultEl.innerHTML = '<span style="color:#D97706;"><i class="fa-solid fa-triangle-exclamation"></i> Please enter a medicine name.</span>'; resultEl.classList.add('show'); return; }
+            const results = medicineDB[query] || null;
+            resultEl.innerHTML = getMedicineHTML(results);
+            resultEl.classList.add('show');
+        }
+
+        function quickSearch(name) {
+            const resultEl = document.getElementById('quick-result');
+            const results = medicineDB[name.toLowerCase()];
+            resultEl.innerHTML = `<strong style="display:block; margin-bottom:8px; color:#065F46;">${name} — Nearby Pharmacies:</strong>` + getMedicineHTML(results);
+            resultEl.classList.add('show');
+        }
+
+        document.getElementById('med-search').addEventListener('keypress', e => {
+            if (e.key === 'Enter') searchMedicine();
+        });
+
+        // ── Route Calculator Demo ──
+        const routeData = {
+            'main-gate': { label: 'Main Gate' },
+            'library': { label: 'Library' },
+            'canteen': { label: 'Canteen' },
+            'admin': { label: 'Admin Block' },
+            'it-dept': { label: 'IT Department' },
+            'lab': { label: 'Computer Lab' },
+            'hostel': { label: 'Hostel Block' },
+            'sports': { label: 'Sports Ground' }
+        };
+
+        const routePaths = {
+            'main-gate_it-dept': ['Main Gate', 'Reception Plaza', 'Engineering Block', 'IT Department'],
+            'main-gate_lab': ['Main Gate', 'Reception Plaza', 'Engineering Block', 'Computer Lab'],
+            'main-gate_hostel': ['Main Gate', 'Central Path', 'Amenities Block', 'Hostel Block'],
+            'main-gate_sports': ['Main Gate', 'East Wing', 'Open Grounds', 'Sports Ground'],
+            'library_it-dept': ['Library', 'Academic Corridor', 'IT Department'],
+            'library_lab': ['Library', 'Tech Hub', 'Computer Lab'],
+            'library_hostel': ['Library', 'Central Path', 'Hostel Block'],
+            'library_sports': ['Library', 'East Path', 'Sports Ground'],
+            'canteen_it-dept': ['Canteen', 'Main Corridor', 'Engineering Block', 'IT Department'],
+            'canteen_lab': ['Canteen', 'Main Corridor', 'Computer Lab'],
+            'canteen_hostel': ['Canteen', 'Central Path', 'Hostel Block'],
+            'canteen_sports': ['Canteen', 'East Wing', 'Sports Ground'],
+            'admin_it-dept': ['Admin Block', 'Admin Corridor', 'IT Department'],
+            'admin_lab': ['Admin Block', 'Academic Zone', 'Computer Lab'],
+            'admin_hostel': ['Admin Block', 'Central Path', 'Hostel Block'],
+            'admin_sports': ['Admin Block', 'East Path', 'Open Grounds', 'Sports Ground'],
+        };
+
+        function calculateRoute() {
+            const from = document.getElementById('route-from').value;
+            const to = document.getElementById('route-to').value;
+            const key = `${from}_${to}`;
+            const path = routePaths[key] || ['Origin', 'Central Junction', 'Destination'];
+            const stepsEl = document.getElementById('route-steps');
+            const timeEl = document.getElementById('route-time');
+            const distEl = document.getElementById('route-dist');
+            const resultEl = document.getElementById('route-result');
+
+            const minutes = 2 + path.length * 1.5;
+            const distance = (path.length * 0.12).toFixed(2);
+
+            stepsEl.innerHTML = path.map((step, i) => `
+                <div class="route-step">
+                    <div class="route-dot"></div>
+                    <span>${step}</span>
+                </div>
+                ${i < path.length - 1 ? '<div class="route-line" style="margin-left:3px;"></div>' : ''}
+            `).join('');
+
+            timeEl.textContent = `~${minutes} min walk`;
+            distEl.textContent = `${distance} km`;
+            resultEl.classList.add('show');
+        }
+    </script>
+
+</body>
+</html>
